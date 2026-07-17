@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Loan Approval Predictor</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💳 Loan Approval Predictor</h1>
+
+<p class="subtitle">
+AI-powered Loan Eligibility System
+</p>
+
+<form action="/predict" method="POST">
+
+<input type="number" name="age" placeholder="Age" required>
+
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<select name="marital_status">
+<option>Single</option>
+<option>Married</option>
+</select>
+
+<input type="number"
+name="annual_income"
+placeholder="Annual Income"
+required>
+
+<input type="number"
+name="loan_amount"
+placeholder="Loan Amount"
+required>
+
+<input type="number"
+name="credit_score"
+placeholder="Credit Score"
+required>
+
+<input type="number"
+name="num_dependents"
+placeholder="Dependents"
+required>
+
+<input type="number"
+name="existing_loans_count"
+placeholder="Existing Loans"
+required>
+
+<select name="employment_status">
+<option>Employed</option>
+<option>Self-employed</option>
+<option>Unemployed</option>
+</select>
+
+<button>
+Predict Loan Approval
+</button>
+
+</form>
+
+
+{% if prediction %}
+
+<div class="result {% if approved %}approved{% else %}rejected{% endif %}">
+
+<h2>{{ prediction }}</h2>
+
+<p class="confidence">
+
+Confidence: {{ probability }}%
+
+</p>
+
+<div class="progress">
+
+<div class="progress-bar"
+
+style="width: {{ probability }}%;">
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
